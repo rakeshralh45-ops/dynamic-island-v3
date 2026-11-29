@@ -403,4 +403,17 @@ if "private fun AppSearchDrawerSheet(" not in s:
     s += helpers
 
 activity.write_text(s)
+
+
+# The core-ui library calls ConnectivityManager.activeNetwork and
+# getNetworkCapabilities; declare the normal permission in this module so
+# its own lint task can validate those calls (and merge it into the app).
+core_ui_manifest = root / "core-ui/src/main/AndroidManifest.xml"
+core_ui_manifest.parent.mkdir(parents=True, exist_ok=True)
+core_ui_manifest.write_text("""<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+</manifest>
+""")
+
 print("Applied full OneIsland launcher source repair.")
