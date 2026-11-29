@@ -416,4 +416,12 @@ core_ui_manifest.write_text("""<?xml version="1.0" encoding="utf-8"?>
 </manifest>
 """)
 
+quick_panel_manifest = root / "feature-quick-panel/src/main/AndroidManifest.xml"
+quick_panel_manifest.parent.mkdir(parents=True, exist_ok=True)
+quick_panel_manifest.write_text("""<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+</manifest>
+""")
+
 print("Applied full OneIsland launcher source repair.")
