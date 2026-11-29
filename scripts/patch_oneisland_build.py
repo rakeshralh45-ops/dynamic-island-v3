@@ -11,22 +11,22 @@ def replace_once(relative_path, old, new):
 
 replace_once(
     "feature-quick-panel/src/main/java/com/oneisland/feature/quickpanel/ControlPanelScreen.kt",
-    "import androidx.compose.ui.semantics.mergeDescendants\\n",
+    "import androidx.compose.ui.semantics.mergeDescendants\n",
     ""
 )
 replace_once(
     "feature-quick-panel/src/main/java/com/oneisland/feature/quickpanel/QuickPanelOverlayService.kt",
-    "class QuickPanelHostActivity : ComponentActivity() {\\n    private var modeState",
-    "class QuickPanelHostActivity : ComponentActivity() {\\n    private lateinit var settingsStore: QuickPanelSettingsStore\\n    private var modeState"
+    "class QuickPanelHostActivity : ComponentActivity() {\n    private var modeState",
+    "class QuickPanelHostActivity : ComponentActivity() {\n    private lateinit var settingsStore: QuickPanelSettingsStore\n    private var modeState"
 )
 
 overlay = root / "feature-island/src/main/java/com/jerry/dynamicisland/OverlayService.kt"
 source = overlay.read_text()
-if "import androidx.compose.foundation.layout.offset\\n" not in source:
-    anchor = "import androidx.compose.foundation.layout.padding\\n"
+if "import androidx.compose.foundation.layout.offset\n" not in source:
+    anchor = "import androidx.compose.foundation.layout.padding\n"
     if anchor not in source:
         raise SystemExit("OverlayService import anchor not found")
-    source = source.replace(anchor, anchor + "import androidx.compose.foundation.layout.offset\\n", 1)
+    source = source.replace(anchor, anchor + "import androidx.compose.foundation.layout.offset\n", 1)
 anchor = """private fun CompactPureBlackPill(
     prefs: IslandPillPreferences,
     uiState: DynamicPillUiState,
