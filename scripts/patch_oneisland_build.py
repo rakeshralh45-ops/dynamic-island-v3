@@ -49,6 +49,12 @@ if anchor not in source:
 overlay.write_text(source.replace(anchor, replacement, 1))
 
 activity = root / "feature-launcher/src/main/java/com/oneisland/feature/launcher/OneIslandLauncherActivity.kt"
+replace_once(
+    "feature-launcher/src/main/java/com/oneisland/feature/launcher/OneIslandLauncherActivity.kt",
+    """                    containerColor = when (settings.dockStyle) {""",
+    """                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 9.dp),
+                    containerColor = when (settings.dockStyle) {"""
+)
 s = activity.read_text()
 s = s.replace("decodeLauncherWallpaper(context, uri)", "decodeLauncherWallpaper(context, Uri.parse(uri))")
 s = s.replace(
@@ -343,13 +349,18 @@ private fun DockSquircleItem(
     iconTint: Color,
     onClick: () -> Unit
 ) {
+    // Uniform glass plates and bounded dimensions keep all five shortcuts
+    // balanced and prevent edge clipping on compact screens.
+    val plateSize = (iconSizeDp + 10).coerceIn(46, 58)
+    val glyphSize = (iconSizeDp * 0.62f).toInt().coerceIn(22, 28)
     SquircleIconPlate(
         icon = icon,
         contentDescription = label,
-        plateSize = (iconSizeDp + 27).dp,
-        iconSize = iconSizeDp.dp,
-        plateColor = plateColor,
-        iconTint = iconTint,
+        plateSize = plateSize.dp,
+        iconSize = glyphSize.dp,
+        plateColor = Color.White.copy(alpha = 0.075f),
+        iconTint = Color.White.copy(alpha = 0.96f),
+        showRim = true,
         onClick = onClick
     )
 }
