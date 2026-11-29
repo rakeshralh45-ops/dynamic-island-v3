@@ -28,7 +28,10 @@ jobs:
           test -f extracted/OneIslandLauncher/gradlew
           test -f extracted/OneIslandLauncher/settings.gradle.kts
 
-      - name: Apply Kotlin compile fixes\n        run: python3 scripts/patch_oneisland_build.py\n\n      - name: Set up JDK 17
+      - name: Apply Kotlin compile fixes
+        run: python3 scripts/patch_oneisland_build.py
+
+      - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
