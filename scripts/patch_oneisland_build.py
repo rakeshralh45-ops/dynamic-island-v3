@@ -50,6 +50,7 @@ overlay.write_text(source.replace(anchor, replacement, 1))
 
 activity = root / "feature-launcher/src/main/java/com/oneisland/feature/launcher/OneIslandLauncherActivity.kt"
 s = activity.read_text()
+s = s.replace("decodeLauncherWallpaper(context, uri)", "decodeLauncherWallpaper(context, Uri.parse(uri))")
 s = s.replace(
     "page == (PAGE_CENTER_HOME + settings.homePageCount) -> AllAppsGridPage(",
     "(PAGE_CENTER_HOME + settings.homePageCount) -> AllAppsGridPage("
@@ -281,7 +282,8 @@ private fun LauncherAppTile(
     onPositioned: (Rect) -> Unit = {},
     onDragStart: (Offset) -> Unit = {},
     onDrag: (Offset) -> Unit = {},
-    onDragEnd: () -> Unit = {}
+    onDragEnd: () -> Unit = {},
+    onDragCancel: () -> Unit = onDragEnd
 ) {
     var rootBounds by remember(app.packageName) { mutableStateOf<Rect?>(null) }
     val iconBmp = appsCache.getCachedIcon(app.packageName)
@@ -304,7 +306,7 @@ private fun LauncherAppTile(
                         onDrag(if (bounds == null) change.position else Offset(bounds.left + change.position.x, bounds.top + change.position.y))
                     },
                     onDragEnd = onDragEnd,
-                    onDragCancel = onDragEnd
+                    onDragCancel = onDragCancel
                 )
             }
             .combinedClickable(onClick = onClick, onLongClick = onLongClick),
