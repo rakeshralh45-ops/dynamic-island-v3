@@ -6,7 +6,7 @@ on:
       - oneisland-phase50-apk-build
     paths:
       - 'OneIsland-V1-APK-Build-Ready.zip'
-      - '.github/workflows/oneisland-apk.yml'
+      - '.github/workflows/oneisland-apk.yml'\n      - 'scripts/patch_oneisland_build.py'
   workflow_dispatch:
 
 permissions:
