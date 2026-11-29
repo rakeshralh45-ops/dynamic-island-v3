@@ -1,4 +1,4 @@
-name: OneIsland APK Build
+name: OneIsland APK Build # Dock redesign validation
 
 on:
   push:
